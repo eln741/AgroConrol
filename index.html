@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="style.css" rel="stylesheet">
+        <link href="script.js" rel="script">
+        <meta charset="utf-8"/>
+        <title>Gestionnaire de la Serre</title>
+    </head>
+<body>
+
+    <header>
+        <nav>
+            <a class="underline-anim logo" href="index.html">AgroControl</a>
+        </nav>
+    </header>
+
+    <div class="content">
+
+        <section class="donnees" aria-labelledby="donnees-title">
+            <h2 id="donnees-title">Données</h2>
+            <p>Placeholder — valeurs en attente de connexion aux capteurs.</p>
+            <dl>
+                <dt>Humidité du sol</dt>
+                <dd id="hum-sol">-- %</dd>
+                <dt>Température</dt>
+                <dd id="temp">-- °C</dd>
+                <dt>Luminosité</dt>
+                <dd id="lum">-- lx</dd>
+            </dl>
+
+            <form id="data-form" aria-label="Simuler données">
+                <label for="input-hum">Humidité du sol (%)
+                    <input type="number" id="input-hum" min="0" max="100" step="1" placeholder="--">
+                </label>
+                <label for="input-temp">Température (°C)
+                    <input type="number" id="input-temp" step="0.1" placeholder="--">
+                </label>
+                <label for="input-lum">Luminosité (lx)
+                    <input type="number" id="input-lum" step="1" placeholder="--">
+                </label>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" id="btn-apply" class="update-btn">Mettre à jour</button>
+                    <button type="button" id="btn-reset" class="update-btn" style="background:#666">Réinitialiser</button>
+                </div>
+            </form>
+
+            <div class="sun-status" id="sun-status">Statut luminosité : --</div>
+        </section>
+
+        <div class="center-box" role="region" aria-labelledby="gestion-title">
+            <h2 id="gestion-title">Gestionnaire</h2>
+
+            <div style="margin-top:12px; display:flex; gap:12px; align-items:center;">
+                <button id="toggle-serre" class="toggle-btn" aria-pressed="false">
+                    <span class="status-indicator" id="status-indicator"></span>
+                    <span id="toggle-label">Allumer la serre</span>
+                </button>
+                <small id="etat-serre" style="color:#ddd;">État : Éteinte</small>
+            </div>
+
+            <div style="margin-top:18px;">
+                <p>Commandes rapides et réglages de la serre. Ajoutez ici vos contrôles supplémentaires.</p>
+
+                <div class="controls" aria-label="Commandes serre">
+                    <div class="control">
+                        <div class="label">Irrigation</div>
+                        <div class="row">
+                            <button id="btn-irrigation" class="action-btn">Démarrer</button>
+                            <span id="status-irrigation" class="small">État : arrêtée</span>
+                        </div>
+                        <div class="small">Démarrer ou arrêter l'arrosage manuel.</div>
+                    </div>
+
+                    <div class="control">
+                        <div class="label">Ventilation</div>
+                        <div class="row">
+                            <button id="btn-ventilation" class="action-btn">Démarrer</button>
+                            <span id="status-ventilation" class="small">État : arrêtée</span>
+                        </div>
+                        <div class="small">Contrôle du système de ventilation.</div>
+                    </div>
+
+                    <div class="control">
+                        <div class="label">Ventilateur</div>
+                        <div class="row">
+                            <button id="btn-fan" class="action-btn">Allumer</button>
+                            <span id="status-fan" class="small">État : éteint</span>
+                        </div>
+                        <div class="small">Ventilateur interne pour brassage d'air.</div>
+                    </div>
+
+                    <div class="control">
+                        <div class="label">Mode</div>
+                        <div class="row">
+                            <button id="btn-auto" class="action-btn">Activer Auto</button>
+                            <span id="status-auto" class="small">Mode : manuel</span>
+                        </div>
+                        <div class="target-temp">
+                            <label class="small">Température cible
+                                <input type="number" id="input-target-temp" step="1°C" placeholder="22°C">
+                            </label>
+                            <button id="btn-save-settings" class="action-btn">Enregistrer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Fait par : Mathis THEOPHILE et Elouan PENVERNE - 2026</p>
+    </footer>
+
+
+</body>
+    </html>
